@@ -24,6 +24,30 @@
           "value": "该断言对每个与六互素的模数都给出从某项起恒为零的结论，并明确了有理形式幂级数与其整数数列项之间的关系。"
         }
       },
+      "review": {
+        "boundary_cases": "The index starts at zero and a(0) = a(1) = 1. Modulus 1 is included. Positive prime powers and products of such powers satisfy the condition exactly when they have no factor 2 or 3. The existential onset is followed by a universal, unbounded tail.",
+        "correspondence": {
+          "conclusion": "For each admitted N there exists n₀ such that all n ≥ n₀ have an integer k with (2n)![x^(2n)]C(x) = N k.",
+          "correspondence": "The target encodes the normalized quartic source equation and factorial normalization literally. The existence conjunct and the uniqueness of the fixed point identify the same source sequence, and the integer witness expresses congruence to zero.",
+          "definitions": "The zero-constant rational formal primitive has coefficient [x^(k+1)]F = [x^k](C^4)/(k+1). C(0) = 1 and the half-sum of exp(F) and exp(-F) give the normalized cosh equation. The nth sequence term is (2n)![x^(2n)]C.",
+          "hypotheses": "Use the normalized source equation and a positive natural N coprime to 6. Integrality of the exponential coefficients follows from the defining differential system.",
+          "reviewer": "site-review-C9k0v9nN3zLFNuTpoKkVBx7yBqFjMZVzd_hQaHKCnXg",
+          "scope": "This registration covers all of Bala's numbered item 1, with a threshold that may depend on N. Item 2 asks for eventual periods dividing the totient when 2 or 3 divides the modulus. That separate question is addressed by Su's Theorem 4.1(1)–(3) and the final Chinese remainder argument. The OEIS example at N = 385 illustrates item 1.",
+          "source_statement": "A281428 COMMENTS, Peter Bala, 3 March 2026, Conjectures item 1, using the sequence fixed by NAME, FORMULA, EXAMPLE, and OFFSET."
+        },
+        "dependencies": "The frozen target uses Mathlib PowerSeries.Exp, PowerSeries.Substitution, and Nat.GCD.Basic. The compiled Solution.lean invokes the pinned TrureTuring result, with definitional equivalence of the propositions verified using Iff.rfl.",
+        "domains": "C and its primitive are rational formal power series. Moduli, thresholds, and sequence indices are natural numbers. An integer k witnesses divisibility of the factorial-scaled coefficient.",
+        "evidence": {
+          "audit_sha256": "e5feaf9304ce718da400b080e4315a9522588c8d21340894caff4af0b196f0c2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4275709fc3e956b2ebefa1296db8ac8cdd0cb8e314584696112ec01200b0566a"
+        },
+        "nonvacuity": "The target explicitly requires existence. Since formal integration raises the order at which two inputs can differ, the quartic cosh map determines one normalized fixed point by successive coefficient construction. The pinned proof's source_exists_unique constructs it.",
+        "preparer": "site-publication-45fe9d73e2ec257477383d246926ece515712834",
+        "reviewer": "site-review-C9k0v9nN3zLFNuTpoKkVBx7yBqFjMZVzd_hQaHKCnXg",
+        "source_sha256": "38a70946fdd17ec41be213915b0058482841eb1d93292658212dfe6708cb143b",
+        "target_digest": "e645bb7ea0953404d8f122249031d4367e068e57b1af43363bf904367454bba1"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "45fe9d73e2ec257477383d246926ece515712834",
         "sha256": "38a70946fdd17ec41be213915b0058482841eb1d93292658212dfe6708cb143b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e645bb7ea0953404d8f122249031d4367e068e57b1af43363bf904367454bba1"
     }
   }
