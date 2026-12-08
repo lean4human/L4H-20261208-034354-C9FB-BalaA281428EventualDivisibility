@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $C(x)\\in\\mathbb Q[[x]]$ be the normalized formal solution of $C(x)=\\cosh\\!\\left(\\int_0^x C(t)^4\\,dt\\right)$ with $C(0)=1$.",
+      "id": "normalized-formal-series",
+      "lean_fragment": "noncomputable def BalaA281428.integral (F : PowerSeries ℚ) : PowerSeries ℚ :=\n  PowerSeries.mk fun\n    | 0 => 0\n    | k + 1 => PowerSeries.coeff k F / (k + 1 : ℚ)\n\n/-- The normalized quartic hyperbolic cosine equation defining OEIS A281428. -/\ndef BalaA281428.IsSourceSeries (C : PowerSeries ℚ) : Prop :=\n  let F := BalaA281428.integral (C ^ 4)\n  PowerSeries.constantCoeff C = 1 ∧\n    C = PowerSeries.C (1 / 2 : ℚ) *\n      ((PowerSeries.exp ℚ).subst F + (PowerSeries.exp ℚ).subst (-F))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n=0,1,2,\\ldots$, put $a(n)=(2n)![x^{2n}]C(x)\\in\\mathbb Z$.",
+      "id": "exponential-coefficients",
+      "lean_fragment": "noncomputable def BalaA281428.term (C : PowerSeries ℚ) (n : ℕ) : ℚ :=\n  ((2 * n).factorial : ℚ) * PowerSeries.coeff (2 * n) C",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Bala’s first conjecture asserts that for every positive integer $N$ with $\\gcd(N,6)=1$ there is an index $n_0\\ge 0$ such that $a(n)\\equiv 0\\pmod N$ for every $n\\ge n_0$.",
+      "id": "all-coprime-moduli",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (∃ C : PowerSeries ℚ, BalaA281428.IsSourceSeries C) ∧\n  ∀ (C : PowerSeries ℚ), BalaA281428.IsSourceSeries C →\n    ∀ (N : ℕ), 0 < N → Nat.Coprime N 6 →\n      ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →\n        ∃ k : ℤ, BalaA281428.term C n = (N : ℚ) * (k : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-45fe9d73e2ec257477383d246926ece515712834",
+  "reading": {
+    "en": {
+      "contribution": "The target states existence of the normalized formal solution and eventual divisibility for every admitted modulus. The fixed Lean result uses the sufficient onset ⌈N/2⌉.",
+      "credit": "Paul D. Hanna contributed the A281428 entry on 21 January 2017. Peter Bala posed item 1 in the OEIS COMMENTS block dated 3 March 2026. Lien-Hung Su's Zenodo v1 (31 October 2026), Theorem 4.1(1) and its Chinese remainder conclusion, give the written solution. The pinned TrureTuring theorem supplies the Lean proof.",
+      "motivation": "The A281428 entry asks whether each coprime-to-six modulus divides an entire tail of the quartic cosh sequence.",
+      "statement": "Let $C(x)\\in\\mathbb Q[[x]]$ be the normalized formal solution of $C(x)=\\cosh\\!\\left(\\int_0^x C(t)^4\\,dt\\right)$ with $C(0)=1$. For $n=0,1,2,\\ldots$, put $a(n)=(2n)![x^{2n}]C(x)\\in\\mathbb Z$. Bala’s first conjecture asserts that for every positive integer $N$ with $\\gcd(N,6)=1$ there is an index $n_0\\ge 0$ such that $a(n)\\equiv 0\\pmod N$ for every $n\\ge n_0$. Su’s Theorem 4.1 gives an affirmative answer.",
+      "title": "Peter Bala’s A281428 conjecture on eventual divisibility by moduli coprime to six"
+    },
+    "zh": {
+      "contribution": "冻结命题要求归一化形式解存在，并对每个合格模数给出最终整除。固定 Lean 证明给出充分下标 ⌈N/2⌉。",
+      "credit": "Paul D. Hanna 于 2017 年 1 月 21 日提交数列条目。Peter Bala 于 2026 年 3 月 3 日在评论中提出第 1 项猜想。Lien-Hung Su 于 2026 年 10 月 31 日在 Zenodo 公开的 v1 定理 4.1 第 1 项及中国剩余定理推论解答了完整第 1 项。固定的 TrureTuring 定理给出 Lean 证明。",
+      "motivation": "A281428 的评论询问每个与六互素的正整数能否整除四次双曲余弦方程所定义的数列的某个完整尾段。",
+      "statement": "在 $\\mathbb Q[[x]]$ 中取 $C(0)=1$ 的形式解 $C(x)=\\cosh\\!\\left(\\int_0^x C(t)^4\\,dt\\right)$。对 $n=0,1,2,\\ldots$，令 $a(n)=(2n)![x^{2n}]C(x)\\in\\mathbb Z$。Bala 的第一项猜想断言，对每个满足 $\\gcd(N,6)=1$ 的正整数 $N$，都存在下标 $n_0\\ge 0$，使得每个 $n\\ge n_0$ 都满足 $a(n)\\equiv 0\\pmod N$。Su 的定理 4.1 给出了肯定答案。",
+      "title": "Peter Bala 关于 A281428 对所有与六互素的模数最终整除的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-034354-C9FB-BalaA281428EventualDivisibility",
+  "review_scope": {
+    "boundary_cases": "The index starts at zero and a(0) = a(1) = 1. Modulus 1 is included. Positive prime powers and products of such powers satisfy the condition exactly when they have no factor 2 or 3. The existential onset is followed by a universal, unbounded tail.",
+    "correspondence": {
+      "conclusion": "For each admitted N there exists n₀ such that all n ≥ n₀ have an integer k with (2n)![x^(2n)]C(x) = N k.",
+      "correspondence": "The target encodes the normalized quartic source equation and factorial normalization literally. The existence conjunct and the uniqueness of the fixed point identify the same source sequence, and the integer witness expresses congruence to zero.",
+      "definitions": "The zero-constant rational formal primitive has coefficient [x^(k+1)]F = [x^k](C^4)/(k+1). C(0) = 1 and the half-sum of exp(F) and exp(-F) give the normalized cosh equation. The nth sequence term is (2n)![x^(2n)]C.",
+      "hypotheses": "Use the normalized source equation and a positive natural N coprime to 6. Integrality of the exponential coefficients follows from the defining differential system.",
+      "reviewer": "site-review-C9k0v9nN3zLFNuTpoKkVBx7yBqFjMZVzd_hQaHKCnXg",
+      "scope": "This registration covers all of Bala's numbered item 1, with a threshold that may depend on N. Item 2 asks for eventual periods dividing the totient when 2 or 3 divides the modulus. That separate question is addressed by Su's Theorem 4.1(1)–(3) and the final Chinese remainder argument. The OEIS example at N = 385 illustrates item 1.",
+      "source_statement": "A281428 COMMENTS, Peter Bala, 3 March 2026, Conjectures item 1, using the sequence fixed by NAME, FORMULA, EXAMPLE, and OFFSET."
+    },
+    "dependencies": "The frozen target uses Mathlib PowerSeries.Exp, PowerSeries.Substitution, and Nat.GCD.Basic. The compiled Solution.lean invokes the pinned TrureTuring result, with definitional equivalence of the propositions verified using Iff.rfl.",
+    "domains": "C and its primitive are rational formal power series. Moduli, thresholds, and sequence indices are natural numbers. An integer k witnesses divisibility of the factorial-scaled coefficient.",
+    "nonvacuity": "The target explicitly requires existence. Since formal integration raises the order at which two inputs can differ, the quartic cosh map determines one normalized fixed point by successive coefficient construction. The pinned proof's source_exists_unique constructs it.",
+    "preparer": "site-publication-45fe9d73e2ec257477383d246926ece515712834",
+    "reviewer": "site-review-C9k0v9nN3zLFNuTpoKkVBx7yBqFjMZVzd_hQaHKCnXg",
+    "source_sha256": "38a70946fdd17ec41be213915b0058482841eb1d93292658212dfe6708cb143b",
+    "target_digest": "e645bb7ea0953404d8f122249031d4367e068e57b1af43363bf904367454bba1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "A281428, COMMENTS, Peter Bala, 3 March 2026, Conjectures item 1.",
+    "path": "README.md",
+    "prior_credit": "Peter Bala posed the conjecture in the dated A281428 comment. Lien-Hung Su’s Theorem 4.1 proves eventual vanishing at every prime power of a prime at least five, and its Chinese remainder argument covers every positive modulus coprime to six. The TrureTuring theorem result at 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f proves the same assertion directly from the normalized source equation.",
+    "revision": "45fe9d73e2ec257477383d246926ece515712834",
+    "sha256": "38a70946fdd17ec41be213915b0058482841eb1d93292658212dfe6708cb143b"
+  },
+  "source_digest": "38a70946fdd17ec41be213915b0058482841eb1d93292658212dfe6708cb143b",
+  "sources": {
+    "README.md": {
+      "sha256": "38a70946fdd17ec41be213915b0058482841eb1d93292658212dfe6708cb143b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Exp\nimport Mathlib.RingTheory.PowerSeries.Substitution\nimport Mathlib.Data.Nat.GCD.Basic\n\n/-- Formal integration coefficient by coefficient, with the term of degree zero set to zero. -/\nnoncomputable def BalaA281428.integral (F : PowerSeries ℚ) : PowerSeries ℚ :=\n  PowerSeries.mk fun\n    | 0 => 0\n    | k + 1 => PowerSeries.coeff k F / (k + 1 : ℚ)\n\n/-- The normalized quartic hyperbolic cosine equation defining OEIS A281428. -/\ndef BalaA281428.IsSourceSeries (C : PowerSeries ℚ) : Prop :=\n  let F := BalaA281428.integral (C ^ 4)\n  PowerSeries.constantCoeff C = 1 ∧\n    C = PowerSeries.C (1 / 2 : ℚ) *\n      ((PowerSeries.exp ℚ).subst F + (PowerSeries.exp ℚ).subst (-F))\n\n/-- The exponential generating function coefficient at degree `2 * n`. -/\nnoncomputable def BalaA281428.term (C : PowerSeries ℚ) (n : ℕ) : ℚ :=\n  ((2 * n).factorial : ℚ) * PowerSeries.coeff (2 * n) C\n\n/-- Peter Bala's first conjecture in the A281428 COMMENT of 3 March 2026. -/\ndef wishpool_target_prop : Prop :=\n  (∃ C : PowerSeries ℚ, BalaA281428.IsSourceSeries C) ∧\n  ∀ (C : PowerSeries ℚ), BalaA281428.IsSourceSeries C →\n    ∀ (N : ℕ), 0 < N → Nat.Coprime N 6 →\n      ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →\n        ∃ k : ℤ, BalaA281428.term C n = (N : ℚ) * (k : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "e645bb7ea0953404d8f122249031d4367e068e57b1af43363bf904367454bba1"
+  },
+  "target_id": "proposition"
+}

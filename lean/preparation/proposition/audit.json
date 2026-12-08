@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The primitive is zero at degree zero. The exp substitutions each have constant term 1, so their half-sum has constant term 1.",
+      "clause": "normalized-formal-series",
+      "conclusion": "The predicate IsSourceSeries represents the normalized quartic cosh equation in NAME and FORMULA (3.b).",
+      "definitions": "The zero-constant rational formal primitive has coefficient [x^(k+1)]F = [x^k](C^4)/(k+1). C(0) = 1 and the half-sum of exp(F) and exp(-F) give the normalized cosh equation. The nth sequence term is (2n)![x^(2n)]C.",
+      "dependencies": "The frozen target uses Mathlib PowerSeries.Exp, PowerSeries.Substitution, and Nat.GCD.Basic. The compiled Solution.lean invokes the pinned TrureTuring result, with definitional equivalence of the propositions verified using Iff.rfl.",
+      "hypotheses": "The formal primitive has degree-zero coefficient zero. This permits both substitutions into the formal exponential.",
+      "nonvacuity": "The target explicitly requires existence. Since formal integration raises the order at which two inputs can differ, the quartic cosh map determines one normalized fixed point by successive coefficient construction. The pinned proof's source_exists_unique constructs it.",
+      "quantifiers": "A normalized rational formal solution exists. The divisibility statement applies to every such C.",
+      "scope_and_credit": "Paul D. Hanna contributed the A281428 entry on 21 January 2017. Peter Bala posed item 1 in the OEIS COMMENTS block dated 3 March 2026. Lien-Hung Su's Zenodo v1 (31 October 2026), Theorem 4.1(1) and its Chinese remainder conclusion, give the written solution. The pinned TrureTuring theorem supplies the Lean proof. This registration covers all of Bala's numbered item 1, with a threshold that may depend on N. Item 2 asks for eventual periods dividing the totient when 2 or 3 divides the modulus. That separate question is addressed by Su's Theorem 4.1(1)–(3) and the final Chinese remainder argument. The OEIS example at N = 385 illustrates item 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 and n = 1 the terms are both 1, and n = 2 gives 17. Su's Remark 4.2 explains the factorial correction for the January 2026 derivative formula when its bracket denotes ordinary coefficients.",
+      "clause": "exponential-coefficients",
+      "conclusion": "The product rule gives integer factorial-normalized coefficients by induction. Lean term is rational-valued and the conclusion witnesses the integer multiple.",
+      "definitions": "Offset 0,3 sets the starting index to zero. The EXAMPLE expansion, FORMULA (2.a), (2.b), (4.a), (4.b), and the PARI intformal construction support the normalization.",
+      "dependencies": "The frozen target uses Mathlib PowerSeries.Exp, PowerSeries.Substitution, and Nat.GCD.Basic. The compiled Solution.lean invokes the pinned TrureTuring result, with definitional equivalence of the propositions verified using Iff.rfl.",
+      "hypotheses": "For normalized C, set S = sinh(F). Then C' = SC^4, S' = C^5, with initial values C(0) = 1 and S(0) = 0.",
+      "nonvacuity": "The target explicitly requires existence. Since formal integration raises the order at which two inputs can differ, the quartic cosh map determines one normalized fixed point by successive coefficient construction. The pinned proof's source_exists_unique constructs it.",
+      "quantifiers": "The index n ranges over all natural numbers and degree 2n is used.",
+      "scope_and_credit": "Paul D. Hanna contributed the A281428 entry on 21 January 2017. Peter Bala posed item 1 in the OEIS COMMENTS block dated 3 March 2026. Lien-Hung Su's Zenodo v1 (31 October 2026), Theorem 4.1(1) and its Chinese remainder conclusion, give the written solution. The pinned TrureTuring theorem supplies the Lean proof. This registration covers all of Bala's numbered item 1, with a threshold that may depend on N. Item 2 asks for eventual periods dividing the totient when 2 or 3 divides the modulus. That separate question is addressed by Su's Theorem 4.1(1)–(3) and the final Chinese remainder argument. The OEIS example at N = 385 illustrates item 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N = 1 follows from integrality. Su proves prime-power vanishing for p ≥ 5. For N > 1, a maximum of the finitely many prime-power thresholds gives the full result by the Chinese remainder theorem.",
+      "clause": "all-coprime-moduli",
+      "conclusion": "For each admitted N there exists n₀ such that all n ≥ n₀ have an integer k with (2n)![x^(2n)]C(x) = N k.",
+      "definitions": "Integer congruence to zero is expressed by equality in ℚ to N times an integer k after factoring the EGF coefficient at degree 2n.",
+      "dependencies": "The frozen target uses Mathlib PowerSeries.Exp, PowerSeries.Substitution, and Nat.GCD.Basic. The compiled Solution.lean invokes the pinned TrureTuring result, with definitional equivalence of the propositions verified using Iff.rfl.",
+      "hypotheses": "Use the normalized source equation and a positive natural N coprime to 6. Integrality of the exponential coefficients follows from the defining differential system.",
+      "nonvacuity": "The target explicitly requires existence. Since formal integration raises the order at which two inputs can differ, the quartic cosh map determines one normalized fixed point by successive coefficient construction. The pinned proof's source_exists_unique constructs it.",
+      "quantifiers": "For each positive natural N with Nat.Coprime N 6, pick n₀ before quantifying over all natural n ≥ n₀. The integer multiple k can depend on n.",
+      "scope_and_credit": "Paul D. Hanna contributed the A281428 entry on 21 January 2017. Peter Bala posed item 1 in the OEIS COMMENTS block dated 3 March 2026. Lien-Hung Su's Zenodo v1 (31 October 2026), Theorem 4.1(1) and its Chinese remainder conclusion, give the written solution. The pinned TrureTuring theorem supplies the Lean proof. This registration covers all of Bala's numbered item 1, with a threshold that may depend on N. Item 2 asks for eventual periods dividing the totient when 2 or 3 divides the modulus. That separate question is addressed by Su's Theorem 4.1(1)–(3) and the final Chinese remainder argument. The OEIS example at N = 385 illustrates item 1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4275709fc3e956b2ebefa1296db8ac8cdd0cb8e314584696112ec01200b0566a",
+  "repository": "lean4human/L4H-20261208-034354-C9FB-BalaA281428EventualDivisibility",
+  "reviewer_operation": "site-review-C9k0v9nN3zLFNuTpoKkVBx7yBqFjMZVzd_hQaHKCnXg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I independently matched the frozen English and Chinese statements and Lean against A281428 NAME, FORMULA (2.a), (2.b), (3.b), (4.a), (4.b), the first EXAMPLE expansion, OFFSET and the dated COMMENTS. Su's Section 2 gives the integral derivation D(s)=c^5 and D(c)=sc^4 for (a, ε)=(5,+1), so the same terms are E(D^(2n)c), with E(f)=f(0,1). Section 4, Theorem 4.1(1) and its Chinese remainder consequence cover item 1. Remark 4.2 and Appendix A.6 corroborate the factorial and offset. This registration covers all of Bala's numbered item 1, with a threshold that may depend on N. Item 2 asks for eventual periods dividing the totient when 2 or 3 divides the modulus. That separate question is addressed by Su's Theorem 4.1(1)–(3) and the final Chinese remainder argument. The OEIS example at N = 385 illustrates item 1. Paul D. Hanna contributed the A281428 entry on 21 January 2017. Peter Bala posed item 1 in the OEIS COMMENTS block dated 3 March 2026. Lien-Hung Su's Zenodo v1 (31 October 2026), Theorem 4.1(1) and its Chinese remainder conclusion, give the written solution. The pinned TrureTuring theorem supplies the Lean proof.",
+  "source_digest": "38a70946fdd17ec41be213915b0058482841eb1d93292658212dfe6708cb143b",
+  "target_id": "proposition"
+}
